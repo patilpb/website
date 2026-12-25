@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prakash Patil | Human-AI Interaction Researcher</title>
+<meta name="description" content="Prakash Patil is a Ph.D. student at the University of Michigan-Dearborn studying how people trust, rely on and work with LLMs, with 7 years in automotive engineering.">
+<meta property="og:title" content="Prakash Patil | Human-AI Interaction Researcher">
+<meta property="og:description" content="Prakash Patil is a Ph.D. student at the University of Michigan-Dearborn studying how people trust, rely on and work with LLMs, with 7 years in automotive engineering.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="name" href="index.html">Prakash Patil</a>
+    <nav aria-label="Main">
+      <a href="projects.html">Projects</a>
+      <a href="publications.html">Publications</a>
+      <a href="experience.html">Experience</a>
+      <a href="about.html">About</a>
+      <a href="assets/Prakash_Patil_CV.pdf">CV (PDF)</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <div>
+    <p class="role">Ph.D. student in Human-AI Interaction, University of Michigan-Dearborn</p>
+    <h1>I study how people interact with, trust and rely on AI.</h1>
+    <p class="lead">My research covers uncertainty calibration, cognitive load and driver performance with LLMs and conversational AI. Before the Ph.D., I spent 7 years in automotive engineering, including driver assistance, driver monitoring and automated-vehicle simulation.</p>
+    <div class="actions">
+      <a class="button primary" href="projects.html">View projects</a>
+      <a class="button" href="assets/Prakash_Patil_CV.pdf">Download CV (PDF)</a>
+      <a class="button" href="#contact">Contact</a>
+    </div>
+    <p class="now"><strong>Currently:</strong> building a testbed for how LLMs communicate uncertainty, running a driver-distraction study in CARLA, and looking for a Summer 2027 research internship.</p>
+    </div>
+    <div class="reel" role="group" aria-label="Project videos">
+      <div class="screen">
+        <video class="on" muted playsinline preload="auto" poster="assets/driver-ai-poster.jpg" src="assets/driver-ai-hero-4x5-web.mp4" aria-label="Animation of a 50-minute night drive. The driver's sleepiness rises, falls after a 5-minute conversation with an AI voice, then slowly creeps back."></video>
+        <video muted playsinline preload="none" poster="assets/hero/trust-demo-poster.jpg" src="assets/hero/trust-demo.mp4" aria-label="Illustrative chat titled Would you trust this answer? Three AI answers are marked by confidence, and one confident answer is wrong. It ends: Confidence is a cue, not a guarantee."></video>
+        <video muted playsinline preload="none" poster="projects/robot-interaction-intent/robot-interaction-intent-poster.jpg" src="projects/robot-interaction-intent/robot-interaction-intent.mp4" aria-label="Animation of people walking past a robot. A model catches 24% of interactions three to four seconds ahead and 100% in the last second."></video>
+      </div>
+      <div class="controls" hidden>
+        <button class="dot" type="button" aria-label="Video 1 of 3: conversational AI and driver drowsiness" aria-current="true"></button>
+        <button class="dot" type="button" aria-label="Video 2 of 3: would you trust this answer?"></button>
+        <button class="dot" type="button" aria-label="Video 3 of 3: predicting who will interact with a robot"></button>
+        <button class="toggle" type="button">Pause</button>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Featured projects</h2>
+    <div class="cards two">
+      <article class="card">
+        <img class="cover" src="assets/driver-ai-cover.jpg" width="1920" height="1008" alt="View over a steering wheel of a road at dusk, with a voice waveform above it.">
+        <p class="takeaway">Exploring conversation as a way to keep drivers alert</p>
+        <h3>Conversational AI and driver drowsiness</h3>
+        <p>Ten drivers had a 5-minute unscripted voice conversation with GPT-4o during a 50-minute high-fidelity simulator drive. Self-rated sleepiness (KSS) was significantly lower right afterwards (p = .005). An exploratory analysis linked bigger drops to new ideas from the AI and fear-related emotion from the driver.</p>
+        <p class="meta">In collaboration with Mobis Technical Center of North America. Published at HFES 2026.</p>
+        <p class="links"><a href="https://doi.org/10.1177/10711813261475186">Paper</a> <a href="assets/convAI_poster.pdf">Poster (PDF)</a></p>
+      </article>
+      <article class="card">
+        <img class="cover trust" src="assets/hero/trust-demo-poster.jpg" width="1080" height="1350" alt="Illustrative AI answer, It opened in 1899, with the date marked as low confidence.">
+        <p class="takeaway">Helping people judge when to rely on AI</p>
+        <h3>Human-LLM interaction testbed</h3>
+        <p>A research tool for testing how showing a model's confidence changes people's reliance on it. It is designed to run local models of up to 14B parameters and combine confidence estimation, confidence-coded responses, interaction logging, and screen and webcam eye tracking.</p>
+        <p class="meta">In development.</p>
+        <p class="meta soon">Details coming soon</p>
+      </article>
+      <article class="card">
+        <img class="cover robot" src="projects/robot-interaction-intent/robot-interaction-intent-poster.jpg" width="1080" height="1350" alt="Illustration of a person and a small robot waving at each other.">
+        <p class="takeaway">Robots that greet people at the right moment</p>
+        <h3>Predicting who will interact with a robot</h3>
+        <p>Models that use two seconds of movement and body-pose data to predict whether someone will interact with a public robot within four seconds. Detection is reliable in the last second and weak beyond three.</p>
+        <p class="meta">Course project (IMSE 586), Fall 2026. Team of three.</p>
+        <p class="links"><a href="projects/robot-interaction-intent/index.html">Case study</a> <a href="projects/robot-interaction-intent/PARDHumanRobotBehaviorExplorer.html" target="_blank">Interactive report (new tab)</a> <a href="projects/robot-interaction-intent/final_presentation.pdf">Slides (PDF)</a></p>
+      </article>
+      <article class="card">
+        <img class="cover" src="projects/scamshield/cover.jpg" width="1200" height="900" alt="Illustrative example: a text asks for a $1.99 package fee. ScamShield says it looks like a scam and offers two choices, Block it or Keep it.">
+        <p class="takeaway">Scam protection that keeps older adults in control</p>
+        <h3>ScamShield</h3>
+        <p>A prototype assistant that helps older adults judge suspicious texts and calls while leaving the final decision to them. It runs on a real LLM, Google's Gemini. In a test with six people, one of them over 60, all six trusted it more when it was right than when it was wrong, and the median usability score (SUS) was 81 out of 100.</p>
+        <p class="meta">Course project (HCDE 518), Fall 2026. Team of four.</p>
+        <p class="links"><a href="projects/scamshield/index.html">Case study</a> <a href="https://scamshield-v5.ai.studio" target="_blank" rel="noopener">Prototype (new tab)</a></p>
+      </article>
+    </div>
+    <p class="all"><a href="projects.html">See all projects</a></p>
+  </section>
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>I'm open to Summer 2027 research internships in human-AI interaction. Email is the best way to reach me.</p>
+    <div class="actions">
+      <a class="button primary" href="mailto:patilpb@umich.edu">patilpb@umich.edu</a>
+      <a class="button" href="https://linkedin.com/in/patil-prakash">LinkedIn</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Prakash Patil, Dearborn, Michigan. <a href="mailto:patilpb@umich.edu">patilpb@umich.edu</a> <a href="https://linkedin.com/in/patil-prakash">LinkedIn</a></div></footer>
+<script>
+// Hero videos: play each one once, then move to the next.
+(function () {
+  var reel = document.querySelector('.reel');
+  var videos = Array.from(reel.querySelectorAll('video'));
+  var dots = Array.from(reel.querySelectorAll('.dot'));
+  var toggle = reel.querySelector('.toggle');
+  var current = 0;
+
+  function play() {
+    // The browser may refuse autoplay; the button then stays on "Play".
+    videos[current].play().catch(function () {});
+  }
+  function show(index) {
+    videos[current].pause();
+    current = index;
+    videos[current].currentTime = 0;
+    videos.forEach(function (v, i) { v.classList.toggle('on', i === current); });
+    dots.forEach(function (d, i) {
+      if (i === current) d.setAttribute('aria-current', 'true');
+      else d.removeAttribute('aria-current');
+    });
+    play();
+  }
+  videos.forEach(function (v, i) {
+    v.addEventListener('play', function () {
+      if (i !== current) return;
+      toggle.textContent = 'Pause';
+      videos[(i + 1) % videos.length].preload = 'auto';
+    });
+    v.addEventListener('pause', function () {
+      if (i === current && !v.ended) toggle.textContent = 'Play';
+    });
+    v.addEventListener('ended', function () {
+      if (i === current) show((i + 1) % videos.length);
+    });
+  });
+  dots.forEach(function (d, i) { d.addEventListener('click', function () { show(i); }); });
+  toggle.addEventListener('click', function () {
+    if (videos[current].paused) play(); else videos[current].pause();
+  });
+
+  toggle.textContent = 'Play';
+  reel.querySelector('.controls').hidden = false;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+})();
+</script>
+</body>
+</html>

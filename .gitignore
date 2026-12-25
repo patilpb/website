@@ -1,0 +1,14 @@
+# Private working notes: GitHub Pages on a free account needs a public repo
+plan.md
+archive/
+.claude/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+prompts/
+
+# Pages not published yet
+docs/projects/robot-interaction-intent/calibration.html

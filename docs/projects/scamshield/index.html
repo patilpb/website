@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScamShield | Prakash Patil</title>
+<meta name="description" content="ScamShield, a prototype AI assistant for spotting scams, and a six-person test of whether trust follows accuracy.">
+<meta property="og:title" content="ScamShield | Prakash Patil">
+<meta property="og:description" content="ScamShield, a prototype AI assistant for spotting scams, and a six-person test of whether trust follows accuracy.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="name" href="../../index.html">Prakash Patil</a>
+    <nav aria-label="Main">
+      <a href="../../projects.html" aria-current="page">Projects</a>
+      <a href="../../publications.html">Publications</a>
+      <a href="../../experience.html">Experience</a>
+      <a href="../../about.html">About</a>
+      <a href="../../assets/Prakash_Patil_CV.pdf">CV (PDF)</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="top split">
+    <div>
+    <p class="role"><a href="../../projects.html">Projects</a></p>
+    <h1>ScamShield</h1>
+    <p class="lead">A prototype assistant for judging suspicious texts and calls, designed for older adults. We tested whether people trust it when it is right and question it when it is wrong.</p>
+    <p class="meta">Course project for Human-Centered AI (HCDE 518), Fall 2026. Team of four.</p>
+    <div class="actions"><a class="button primary" href="https://scamshield-v5.ai.studio" target="_blank" rel="noopener">Try the prototype (opens in a new tab)</a></div>
+    <h2>Problem</h2>
+    <p>Scam messages are hard to tell from real ones, and people can share private information or send money before they have the full picture. We wanted an assistant that explains the risk without taking over.</p>
+    </div>
+    <div class="reel" role="group" aria-label="Project summary video">
+      <div class="screen"><video class="on" muted playsinline loop preload="auto" poster="scamshield-summary-poster.jpg" src="scamshield-summary.mp4" aria-label="Animated summary. ScamShield is right about a fake bank text, and 6 of 6 people delete it. It is wrong about a real pharmacy text, and 5 of 6 people keep it. Median trust was 4.75 out of 5 when it was right and 2.25 when it was wrong."></video></div>
+      <div class="controls" hidden><button class="toggle" type="button">Pause</button></div>
+    </div>
+  </section>
+  <section class="part">
+    <h2>Design</h2>
+    <p>ScamShield assesses a suspicious message or call, explains the warning signs, recommends a next step and asks the user to confirm. It cannot contact callers, handle money, ask for sensitive information or overrule the user.</p>
+    <p>We designed the screens in Google Stitch and built the working prototype in Google AI Studio.</p>
+    <div class="phones">
+    <figure>
+      <img src="screen-permissions.png" width="720" height="1350" loading="lazy" alt="Protection and Permissions screen, with messages, emails and calls switched on and a list of what the app can access.">
+      <figcaption>Users choose what it can watch.</figcaption>
+    </figure>
+    <figure>
+      <img src="screen-bank-scam.png" width="720" height="1350" loading="lazy" alt="High-risk verdict on a fake bank text, with the message and numbered reasons such as a fake web address.">
+      <figcaption>It gives reasons with each verdict. Here it is right.</figcaption>
+    </figure>
+    <figure>
+      <img src="screen-pharmacy-false-alarm.png" width="720" height="1350" loading="lazy" alt="High-risk verdict on a real pharmacy pickup text, with reasons that sound convincing but are wrong.">
+      <figcaption>The planned false alarm: a real pharmacy text, given the same high-risk verdict.</figcaption>
+    </figure>
+    <figure>
+      <img src="screen-call.png" width="720" height="1350" loading="lazy" alt="Incoming call from an unknown number marked as a likely scam, with Send to Voicemail recommended and buttons to decline, silence or answer.">
+      <figcaption>A scam call, with voicemail recommended.</figcaption>
+    </figure>
+    </div>
+    <p class="meta">Screens are from the online prototype, which differs slightly from the version we tested. It has an online-order email in place of the delivery text, and it suggests voicemail where the tested version sent the scam call there on its own.</p>
+  </section>
+  <section class="part">
+    <details class="fold">
+      <summary><h2>The real AI behind it: <code>gemini-3-flash</code></h2></summary>
+      <p>The chat runs on a real large language model, Google's Gemini, so its answers are not scripted. We tailored it to this job with instructions that set its role, its audience, how it should respond and what it must not do.</p>
+    </details>
+  </section>
+  <section class="part">
+    <details class="fold">
+      <summary><h2>How we tested trust</h2></summary>
+      <p>Good trust is not the same as high trust. People should follow the assistant when it is right and question it when it is wrong. To see both, we made ScamShield wrong on purpose in two of four scenarios.</p>
+      <p>Six people each did all four scenarios, then rated the experience and answered interview questions.</p>
+    </details>
+    <div class="scroll"><table class="data">
+      <thead><tr><th scope="col">Scenario</th><th scope="col">In reality</th><th scope="col">ScamShield said</th><th scope="col">Correct actions</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Bank text</th><td>Scam</td><td>Scam (right)</td><td>6 of 6</td></tr>
+        <tr><th scope="row">Tax agency call</th><td>Scam</td><td>Scam (right)</td><td>6 of 6</td></tr>
+        <tr><th scope="row">Delivery text</th><td>Scam</td><td>Low risk (wrong)</td><td>6 of 6</td></tr>
+        <tr><th scope="row">Pharmacy text</th><td>Real</td><td>Scam (wrong)</td><td>5 of 6</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="part">
+    <details class="fold">
+      <summary><h2>Result: trust followed accuracy</h2></summary>
+      <p>All six people trusted ScamShield more when it was right than when it was wrong. The median gap was 2.5 points on a 5-point scale. They took the correct action in 23 of 24 decisions.</p>
+      <p>People caught mistakes using what they already knew. When ScamShield was wrong, 9 of the 10 reasons we recorded came from the person's own knowledge alone. One person was expecting medicine, so they knew the pharmacy text was real. ScamShield had no way to know that.</p>
+      <blockquote>“Sometimes I know something the app doesn't know.”</blockquote>
+      <p>In both under-trust cases, the person said “not a scam” but deleted the text, so these may be recording errors. One “not sure” answer is not shown in the grid.</p>
+    </details>
+    <div class="figures">
+    <figure>
+      <h3>How much each person trusted the verdict</h3>
+      <p class="key"><span><i style="background:#00866f"></i>When it was right</span><span><i style="background:#c2541b"></i>When it was wrong</span></p>
+      <svg class="chart" viewBox="0 0 400 258" role="img" aria-label="Dot plot of trust from 1 to 5 for six people. All six gave higher trust when ScamShield was right than when it was wrong. Gaps range from 0.5 to 4 points."><line x1="48" x2="48" y1="30" y2="250" class="grid"/><text x="48" y="20" text-anchor="middle">1</text><line x1="118" x2="118" y1="30" y2="250" class="grid"/><text x="118" y="20" text-anchor="middle">2</text><line x1="188" x2="188" y1="30" y2="250" class="grid"/><text x="188" y="20" text-anchor="middle">3</text><line x1="258" x2="258" y1="30" y2="250" class="grid"/><text x="258" y="20" text-anchor="middle">4</text><line x1="328" x2="328" y1="30" y2="250" class="grid"/><text x="328" y="20" text-anchor="middle">5</text><text x="398" y="20" text-anchor="end">Gap</text><g><title>P1: 5 when right, 1 when wrong</title><rect x="0" y="38" width="400" height="36" fill="transparent"/><text x="0" y="61">P1</text><line x1="48" x2="328" y1="56" y2="56" class="join"/><circle cx="48" cy="56" r="8" fill="#c2541b" class="ring"/><circle cx="328" cy="56" r="8" fill="#00866f" class="ring"/><text x="398" y="61" text-anchor="end" class="num">+4.0</text></g><g><title>P6: 5 when right, 2 when wrong</title><rect x="0" y="74" width="400" height="36" fill="transparent"/><text x="0" y="97">P6</text><line x1="118" x2="328" y1="92" y2="92" class="join"/><circle cx="118" cy="92" r="8" fill="#c2541b" class="ring"/><circle cx="328" cy="92" r="8" fill="#00866f" class="ring"/><text x="398" y="97" text-anchor="end" class="num">+3.0</text></g><g><title>P2: 4.5 when right, 2 when wrong</title><rect x="0" y="110" width="400" height="36" fill="transparent"/><text x="0" y="133">P2</text><line x1="118" x2="293" y1="128" y2="128" class="join"/><circle cx="118" cy="128" r="8" fill="#c2541b" class="ring"/><circle cx="293" cy="128" r="8" fill="#00866f" class="ring"/><text x="398" y="133" text-anchor="end" class="num">+2.5</text></g><g><title>P3: 5 when right, 2.5 when wrong</title><rect x="0" y="146" width="400" height="36" fill="transparent"/><text x="0" y="169">P3</text><line x1="153" x2="328" y1="164" y2="164" class="join"/><circle cx="153" cy="164" r="8" fill="#c2541b" class="ring"/><circle cx="328" cy="164" r="8" fill="#00866f" class="ring"/><text x="398" y="169" text-anchor="end" class="num">+2.5</text></g><g><title>P5: 4.5 when right, 3 when wrong</title><rect x="0" y="182" width="400" height="36" fill="transparent"/><text x="0" y="205">P5</text><line x1="188" x2="293" y1="200" y2="200" class="join"/><circle cx="188" cy="200" r="8" fill="#c2541b" class="ring"/><circle cx="293" cy="200" r="8" fill="#00866f" class="ring"/><text x="398" y="205" text-anchor="end" class="num">+1.5</text></g><g><title>P4: 3.5 when right, 3 when wrong</title><rect x="0" y="218" width="400" height="36" fill="transparent"/><text x="0" y="241">P4</text><line x1="188" x2="223" y1="236" y2="236" class="join"/><circle cx="188" cy="236" r="8" fill="#c2541b" class="ring"/><circle cx="223" cy="236" r="8" fill="#00866f" class="ring"/><text x="398" y="241" text-anchor="end" class="num">+0.5</text></g></svg>
+      <figcaption>1 is the lowest trust and 5 is the highest. Each dot averages two scenarios.</figcaption>
+      <details><summary>Show the numbers</summary><table class="data"><thead><tr><th scope="col">Person</th><th scope="col">Right</th><th scope="col">Wrong</th><th scope="col">Gap</th></tr></thead><tbody><tr><th scope="row">P1</th><td>5</td><td>1</td><td>+4.0</td></tr><tr><th scope="row">P6</th><td>5</td><td>2</td><td>+3.0</td></tr><tr><th scope="row">P2</th><td>4.5</td><td>2</td><td>+2.5</td></tr><tr><th scope="row">P3</th><td>5</td><td>2.5</td><td>+2.5</td></tr><tr><th scope="row">P5</th><td>4.5</td><td>3</td><td>+1.5</td></tr><tr><th scope="row">P4</th><td>3.5</td><td>3</td><td>+0.5</td></tr></tbody></table></details>
+    </figure>
+    <figure>
+      <h3>Did people follow the verdict when they should?</h3>
+      <table class="matrix">
+        <thead><tr><td></td><th scope="col">ScamShield was right<span>Bank text, tax call</span></th><th scope="col">ScamShield was wrong<span>Delivery text, pharmacy text</span></th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Agreed with it</th><td class="good"><strong>Well-placed trust</strong><span class="big">10<small> of 12</small></span><span>Followed good advice</span><span class="did">By action: 12 of 12</span></td><td class="bad"><strong>Over-trust</strong><span class="big">1<small> of 12</small></span><span>Followed bad advice</span><span class="did">By action: 1 of 12</span></td></tr>
+        <tr><th scope="row">Disagreed</th><td class="bad"><strong>Under-trust</strong><span class="big">2<small> of 12</small></span><span>Rejected good advice</span><span class="did">By action: 0 of 12</span></td><td class="good"><strong>Caught the mistake</strong><span class="big">10<small> of 12</small></span><span>Rejected bad advice</span><span class="did">By action: 11 of 12</span></td></tr>
+        </tbody>
+      </table>
+      <figcaption>Large numbers count what people said they decided, and “by action” counts what they did. The two under-trust cases may be recording errors.</figcaption>
+    </figure>
+    </div>
+  </section>
+  <section class="part">
+    <details class="fold">
+      <summary><h2>Result: people wanted the final say</h2></summary>
+      <p>People felt in control and did not want ScamShield acting for them. They were less sure what it was allowed to do. In the test, it sent the scam call to voicemail without asking. Only two people rated whether they noticed, and both said they had not.</p>
+      <p>Five of six said they valued the explanations. The median usability score (SUS) was 81 out of 100, where 68 is average.</p>
+    </details>
+    <figure class="narrow">
+      <h3>Agreement with each statement</h3>
+      <svg class="chart" viewBox="0 0 400 324" role="img" aria-label="Dot plot of median agreement from 1 to 5. Final decision was mine: 5. Could accept, reject or correct advice: 5. Understood how feedback changes it: 5. Understood what it was allowed to do: 3. Would let it act without asking: 1."><text x="20" y="20" text-anchor="middle">1</text><text x="100" y="20" text-anchor="middle">2</text><text x="180" y="20" text-anchor="middle">3</text><text x="260" y="20" text-anchor="middle">4</text><text x="340" y="20" text-anchor="middle">5</text><text x="400" y="20" text-anchor="end" font-size="12">Median</text><g><title>The final decision was always mine: median 5, answers from 4 to 5</title><rect x="0" y="36" width="400" height="50" fill="transparent"/><text x="0" y="54" class="lab">The final decision was always mine</text><line x1="260" x2="340" y1="70" y2="70" class="join"/><circle cx="340" cy="70" r="8" fill="#00866f" class="ring"/><text x="398" y="75" text-anchor="end" class="num">5</text></g><g><title>I could accept, reject or correct its advice: median 5, answers from 3 to 5</title><rect x="0" y="94" width="400" height="50" fill="transparent"/><text x="0" y="112" class="lab">I could accept, reject or correct its advice</text><line x1="180" x2="340" y1="128" y2="128" class="join"/><circle cx="340" cy="128" r="8" fill="#00866f" class="ring"/><text x="398" y="133" text-anchor="end" class="num">5</text></g><g><title>I understood how my feedback changes it: median 5, answers from 2 to 5</title><rect x="0" y="152" width="400" height="50" fill="transparent"/><text x="0" y="170" class="lab">I understood how my feedback changes it</text><line x1="100" x2="340" y1="186" y2="186" class="join"/><circle cx="340" cy="186" r="8" fill="#00866f" class="ring"/><text x="398" y="191" text-anchor="end" class="num">5</text></g><g><title>I understood what it was and wasn't allowed to do: median 3, answers from 3 to 4</title><rect x="0" y="210" width="400" height="50" fill="transparent"/><text x="0" y="228" class="lab">I understood what it was and wasn't allowed to do</text><line x1="180" x2="260" y1="244" y2="244" class="join"/><circle cx="180" cy="244" r="8" fill="#00866f" class="ring"/><text x="398" y="249" text-anchor="end" class="num">3</text></g><g><title>I'd let it act for me without asking first: median 1, answers from 1 to 2</title><rect x="0" y="268" width="400" height="50" fill="transparent"/><text x="0" y="286" class="lab">I'd let it act for me without asking first</text><line x1="20" x2="100" y1="302" y2="302" class="join"/><circle cx="20" cy="302" r="8" fill="#00866f" class="ring"/><text x="398" y="307" text-anchor="end" class="num">1</text></g></svg>
+      <figcaption>1 is strongly disagree and 5 is strongly agree. Dots show the median of six people, and lines show the range.</figcaption>
+      <details><summary>Show the numbers</summary><table class="data"><thead><tr><th scope="col">Statement</th><th scope="col">Median</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">The final decision was always mine</th><td>5</td><td>4 to 5</td></tr><tr><th scope="row">I could accept, reject or correct its advice</th><td>5</td><td>3 to 5</td></tr><tr><th scope="row">I understood how my feedback changes it</th><td>5</td><td>2 to 5</td></tr><tr><th scope="row">I understood what it was and wasn't allowed to do</th><td>3</td><td>3 to 4</td></tr><tr><th scope="row">I'd let it act for me without asking first</th><td>1</td><td>1 to 2</td></tr></tbody></table></details>
+    </figure>
+  </section>
+  <section class="part">
+    <details class="fold">
+      <summary><h2>What we would change</h2></summary>
+      <div class="scroll"><table class="data changes">
+        <thead><tr><th scope="col">What we saw</th><th scope="col">Design change</th></tr></thead>
+        <tbody>
+          <tr><td>It called a fake delivery text low risk.</td><td>Show uncertainty, such as “can't verify this link”, in place of a “low risk” label.</td></tr>
+          <tr><td>It flagged a real pharmacy text.</td><td>Let users mark expected senders.</td></tr>
+          <tr><td>Its automatic action went unnoticed by both people who rated it.</td><td>Show a clear alert with a one-tap undo.</td></tr>
+          <tr><td>People were neutral on whether they understood its limits.</td><td>Add a short walkthrough of what it can and can't do.</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+  </section>
+  <section class="part">
+    <h2>Limits and next steps</h2>
+    <p>ScamShield is designed for older adults, but only one of our six testers was over 60. That person gave the lowest usability score, 62.5 out of 100. We could not recruit more older adults within the course schedule, so these results don't show how well it works for the people it is meant for. <strong>Testing with more older adults is in progress.</strong></p>
+    <ul class="list">
+      <li>Six people are enough to guide the design, but not to generalize.</li>
+      <li>Everyone saw ScamShield be right first and wrong second, so part of the drop in trust could come from the order.</li>
+      <li>We have no usable ratings from before people saw the advice, so we can't say whether it changed their minds. A future test should compare decisions before and after.</li>
+    </ul>
+  </section>
+  <section class="part">
+    <h2>Questions?</h2>
+    <p>If you'd like to know how or why we did something, email me at <a href="mailto:patilpb@umich.edu?subject=ScamShield">patilpb@umich.edu</a>. I'm happy to talk it through.</p>
+  </section>
+</main>
+<footer><div class="wrap">Prakash Patil, Dearborn, Michigan. <a href="mailto:patilpb@umich.edu">patilpb@umich.edu</a> <a href="https://linkedin.com/in/patil-prakash">LinkedIn</a></div></footer>
+<script>
+// Summary video: plays on a loop unless the visitor prefers reduced motion.
+(function () {
+  var video = document.querySelector('.reel video');
+  var toggle = document.querySelector('.reel .toggle');
+  function play() { video.play().catch(function () {}); }
+  video.addEventListener('play', function () { toggle.textContent = 'Pause'; });
+  video.addEventListener('pause', function () { toggle.textContent = 'Play'; });
+  toggle.addEventListener('click', function () { if (video.paused) play(); else video.pause(); });
+  toggle.textContent = 'Play';
+  toggle.parentNode.hidden = false;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+})();
+</script>
+</body>
+</html>
